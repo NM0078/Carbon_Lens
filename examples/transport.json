@@ -1,0 +1,134 @@
+{
+  "profile": {
+    "org": "สยาม โลจิสติกส์",
+    "site": "ศูนย์กระจายสินค้าบางนา",
+    "province": "สมุทรปราการ",
+    "industry": "การขนส่ง",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "boundary": "การควบคุมการดำเนินงาน",
+    "owner": "",
+    "coverage": "รวมการจ้างขนส่งตามน้ำหนักและระยะทาง น้ำประปา และกระดาษตามใบเบิก ยังไม่ได้ประเมินความมีนัยสำคัญของรายการอื่น"
+  },
+  "version": "TH-CFO-2026.2",
+  "demo": true,
+  "items": [
+    {
+      "id": "e5e903c6-e79d-4bd3-8e45-f774af8b6681",
+      "method": "road",
+      "title": "น้ำมันดีเซล B7 · รถบรรทุก",
+      "date": "2026-11-30",
+      "quality": "record",
+      "doc": "FLEET-11",
+      "note": "",
+      "status": "ready",
+      "values": {
+        "vehicle": "truck",
+        "factor": "b7",
+        "basis": "total",
+        "count": "20",
+        "quantity": "12400"
+      }
+    },
+    {
+      "id": "9b9990ba-288b-4785-9fc6-804223e1f371",
+      "method": "grid",
+      "title": "ไฟฟ้า · ศูนย์กระจายสินค้า",
+      "date": "2026-11-30",
+      "quality": "record",
+      "doc": "PEA-11",
+      "note": "",
+      "status": "ready",
+      "values": {
+        "provider": "pea",
+        "meter": "main",
+        "energyUnit": "kwh",
+        "quantity": "47200",
+        "market": "none",
+        "marketEf": "",
+        "coverage": "",
+        "residual": "",
+        "contract": ""
+      }
+    },
+    {
+      "id": "3fd7c575-87db-48d0-8971-85cd08eb5ad4",
+      "method": "freight",
+      "title": "จ้างขนส่งสินค้า · รถ 10 ล้อ",
+      "date": "2026-11-28",
+      "quality": "record",
+      "doc": "LOG-11",
+      "note": "",
+      "status": "ready",
+      "values": {
+        "factor": "threeQuarter",
+        "quantity": "1400",
+        "km": "120",
+        "ef": "",
+        "ref": ""
+      }
+    },
+    {
+      "id": "feb3fbba-3eef-4a5c-bcd3-4415bed5c0cf",
+      "method": "generator",
+      "title": "เครื่องกำเนิดไฟฟ้าสำรอง",
+      "date": "2026-11-26",
+      "quality": "record",
+      "doc": "GEN-11",
+      "note": "",
+      "status": "ready",
+      "values": {
+        "factor": "genB7",
+        "basis": "total",
+        "count": "1",
+        "quantity": "1800"
+      }
+    },
+    {
+      "id": "85447429-b94d-4096-89dd-c7d7eb4665a1",
+      "method": "refrigerant",
+      "title": "สารทำความเย็น R-32",
+      "date": "2026-11-24",
+      "quality": "record",
+      "doc": "AC-11",
+      "note": "",
+      "status": "ready",
+      "values": {
+        "factor": "r32",
+        "basis": "measured",
+        "quantity": "3.4"
+      }
+    },
+    {
+      "id": "1b775f99-a25c-4440-91bb-bdff45e945e8",
+      "method": "water",
+      "title": "น้ำประปา · สำนักงาน",
+      "date": "2026-11-22",
+      "quality": "record",
+      "doc": "MWA-11",
+      "note": "",
+      "status": "ready",
+      "values": {
+        "factor": "mwa",
+        "quantity": "480"
+      }
+    },
+    {
+      "id": "d96167c1-22f1-455e-97b0-db12631cdd7d",
+      "method": "paper",
+      "title": "กระดาษ A4 · 80 แกรม",
+      "date": "2026-11-20",
+      "quality": "record",
+      "doc": "OFF-11",
+      "note": "",
+      "status": "ready",
+      "values": {
+        "factor": "plain",
+        "quantity": "200",
+        "gsm": "80",
+        "sheets": "500"
+      }
+    }
+  ],
+  "process": "logistics"
+}

@@ -1,0 +1,10 @@
+{
+  "mode":"template",
+  "items":[{
+    "standard":"Standard T-VER","reg":"","seq":null,
+    "lot":"","series":"","first_no":null,"last_no":null,"vintage":null,
+    "status":"held","balance":null,"verified_at":"","registry_ref":"",
+    "seller":"","units":null,"satang":null,"confirmed_at":"","expires_at":"",
+    "evidence":"","reviewed_by":"","enabled":false
+  }]
+}
