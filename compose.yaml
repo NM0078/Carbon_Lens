@@ -1,0 +1,39 @@
+name: carbonlens
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: "https://${DOMAIN:?Set DOMAIN in .env.cloud}"
+      RESEND_API_KEY: "${RESEND_API_KEY:?Set RESEND_API_KEY in .env.cloud}"
+      MAIL_FROM: "${MAIL_FROM:?Set MAIL_FROM in .env.cloud}"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      TGO_EF_TOKEN: "${TGO_EF_TOKEN:-}"
+    volumes:
+      - runtime:/app/runtime
+    healthcheck:
+      test: ["CMD", "node", "-e", "const r = require('node:http').get({host:'127.0.0.1',port:8787,path:'/api/session',headers:{host:new URL(process.env.PUBLIC_ORIGIN).host}}, res=>process.exit(res.statusCode===200?0:1));r.on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:?Set DOMAIN in .env.cloud}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  runtime:
+    name: carbonlens_runtime
+  caddy_data:
+  caddy_config:
